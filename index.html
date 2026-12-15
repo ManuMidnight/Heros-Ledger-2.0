@@ -1553,7 +1553,7 @@
                     if(p.init > 0) stats += ` <small style="color:red;">Init:${p.init}</small>`;
                     if(p.meters > 0) stats += ` <small style="color:#64b5f6;">👣${fmM(p.meters)} m</small>`;
                     
-                    bar.innerHTML += `<div class="pg-tag ${extraClass}">${(me.role==='master')?`<button onclick="campaignRef.child('players').child('${p.name}').remove()" style="position:absolute;top:-5px;right:-5px;background:red;color:white;border-radius:50%;border:none;width:18px;cursor:pointer;z-index:20;">×</button>`:''}<div class="avatar-container"><img src="${p.photo||'https://cdn-icons-png.flaticon.com/512/149/149071.png'}" class="avatar-circle"><div class="hp-overlay" style="background: rgba(255,0,0,${(1-ratio)*0.6})"></div></div><div><strong>${p.hp<=0?'💀':''}${p.isSecret?'👻':''}${p.name}</strong>${((p.type==='PC'&&!(window.__isFam&&window.__isFam(p.name)))||me.role==='master')?stats:`<br><small style="color:green">${p.info||''}</small>`}<br>${condHtml}</div></div>`;
+                    bar.innerHTML += `<div class="pg-tag ${extraClass}">${(me.role==='master')?`<button onclick="campaignRef.child('players').child('${p.name}').remove()" style="position:absolute;top:-5px;right:-5px;background:red;color:white;border-radius:50%;border:none;width:18px;cursor:pointer;z-index:20;">×</button>`:''}<div class="avatar-container" data-who="${p.name}"><img src="${p.photo||'https://cdn-icons-png.flaticon.com/512/149/149071.png'}" class="avatar-circle"><div class="hp-overlay" style="background: rgba(255,0,0,${(1-ratio)*0.6})"></div></div><div><strong>${p.hp<=0?'💀':''}${p.isSecret?'👻':''}${p.name}</strong>${((p.type==='PC'&&!(window.__isFam&&window.__isFam(p.name)))||me.role==='master')?stats:`<br><small style="color:green">${p.info||''}</small>`}<br>${condHtml}</div></div>`;
                 });
                 
                 if(senderChoice) senderChoice.value = currentChoice;
@@ -8433,9 +8433,9 @@ setInterval(()=>{try{setup();endBtn();}catch(e){}},700);
 <!-- ===== ADD-ON PRESENZA: puntino online/offline sulle icone della chat ===== -->
 <style>
 .avw{position:relative;display:block;flex:none;line-height:0}
-.avw[data-st]::after{content:'';position:absolute;top:-2px;left:-2px;width:12px;height:12px;border-radius:50%;border:2px solid #14100c;box-sizing:border-box;z-index:2}
-.avw[data-st="on"]::after{background:#43e65a;box-shadow:0 0 6px #43e65a}
-.avw[data-st="off"]::after{background:#1b5e20}
+.avw[data-st]::after,.avatar-container[data-st]::after{content:'';position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;border:2px solid #14100c;box-sizing:border-box;z-index:2}
+.avw[data-st="on"]::after,.avatar-container[data-st="on"]::after{background:#43e65a;box-shadow:0 0 6px #43e65a}.avatar-container{position:relative}
+.avw[data-st="off"]::after,.avatar-container[data-st="off"]::after{display:none}
 </style>
 <script>
 (function(){
@@ -8453,9 +8453,9 @@ function join(){
  }catch(e){}
 }
 function paint(){
- document.querySelectorAll('#chat-flow .avw').forEach(el=>{
+ document.querySelectorAll('#chat-flow .avw,#party-bar .avatar-container').forEach(el=>{
   const n=el.dataset.who,v=pres[n];
-  const st=v===true?'on':(v===false||isPC(n))?'off':'';
+  const st=v===true?'on':'';
   if(st)el.dataset.st=st;else delete el.dataset.st;
  });
 }
